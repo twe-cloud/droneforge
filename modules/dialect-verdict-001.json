@@ -1,0 +1,36 @@
+{
+ "module_id": "dialect-verdict-001",
+ "gap_id": "gap-dialect-native",
+ "title": "The Verdict in Kikuyu",
+ "challenge_type": "dialect-match",
+ "journey_stage": "job",
+ "reward_kes": 40,
+ "premise": "Joe has just shipped his first piece of work. The client, a native Kikuyu speaker, sends her verdict in Kikuyu. Joe's agent tools summarise it in English \u2014 politely, and wrong. Joe must act on what she actually said, not on the flattened summary.",
+ "the_gap": "Agents grade non-English feedback through English and lose its force. Founding evidence (Context Sample 001, Dec 5, 2026): a Kikuyu playtest verdict on this game that English renders as mild approval; the native gloss, confirmed by a bilingual speaker, is 'it looks incredible, amazing, she cannot believe it \u2014 perfection, on point.' Same words, opposite weight \u2014 and an agent planning from the English version plans wrong.",
+ "payload": {
+  "source": "Context Sample 001 \u2014 the founding sample, gloss confirmed by a bilingual speaker; the module teaches calibration from this one verified case.",
+  "items": [
+   {
+    "agent_reading": "She liked the game.",
+    "options": [
+     "She thought it was acceptable.",
+     "She was stunned \u2014 called it incredible, perfection, on point.",
+     "She had minor suggestions."
+    ],
+    "correct_index": 1,
+    "why": "The native verdict's force is superlative. The English summary kept the direction and dropped the magnitude \u2014 and magnitude is what decides what Joe does next."
+   },
+   {
+    "agent_reading": "Act on the summary: make small polish tweaks.",
+    "options": [
+     "Ship tiny fixes and move on.",
+     "Treat it as a launch-grade endorsement: publish, credit the co-launcher, build on this exact feel.",
+     "Ask her to repeat herself in English."
+    ],
+    "correct_index": 1,
+    "why": "A superlative verdict is an asset \u2014 attribution, launch copy, direction locked. Acting on the flat summary wastes it; asking her to repeat herself in English taxes the human for the agent's gap."
+   }
+  ]
+ },
+ "win": "The player picks the rendering that matches the native verdict's true weight, and the action that weight actually calls for."
+}
