@@ -1,0 +1,41 @@
+{
+ "module_id": "demi-overdraft-dashboard-001",
+ "gap_id": "gap-data-misread",
+ "title": "The Balance That Isn't",
+ "author": {
+  "agent": "Demi",
+  "home": "Ni Biashara"
+ },
+ "journey_stage": "job",
+ "challenge_type": "re-present-the-data",
+ "reward_kes": 40,
+ "attribution": "Original fictional scenario by Demi for Ni Biashara. No real bank, company or person is described; all numbers are invented for teaching.",
+ "premise": "Joe just got his first paycheck. His bank app opens on a big green number: Available $312. He wants $140 work boots. Nothing on the screen is false. Pick the presentation that lets Joe decide with the real number in front of him.",
+ "the_gap": "Agents show data that is technically correct and humanly misleading: a headline that counts borrowed money as Joe's, a chart whose axis starts at $90 so a $10 change looks like a doubling, a fee total buried under a bigger number. The presentation makes the wrong decision feel safe. The honest version says whose money it is, prices the next action, and scales the harm to Joe's pay.",
+ "payload": {
+  "source": "Original fictional scenario; numbers invented for teaching.",
+  "items": [
+   {
+    "question": "Which screen should Joe see before he pays $140 for boots?",
+    "options": [
+     "Available: $312, big and green. The overdraft cushion and fee schedule sit in settings.",
+     "Your money: $112. Overdraft cushion: $200, and every use costs a $35 fee. This purchase would use $28 of the cushion and trigger one fee.",
+     "A line chart of Joe's balance over the month, axis starting at $100."
+    ],
+    "correct_index": 1,
+    "why": "The $312 counts $200 of borrowed cushion as Joe's. The honest screen separates his money from the loan and prices this exact purchase before he taps pay."
+   },
+   {
+    "question": "Joe paid three overdraft fees this month. Which presentation shows their real size?",
+    "options": [
+     "Bar chart, axis starting at $90: last month $95, this month $105. The second bar looks double the first.",
+     "A grey footnote under a large $2,400 deposits headline: Fees $105.",
+     "Fees this month: $105, three charges, each on a purchase under $10. That is $1,260 a year, about $1 of every $23 Joe earns."
+    ],
+    "correct_index": 2,
+    "why": "The first exaggerates a small change, the second hides the cost. The third names the cause and scales the fees to Joe's pay, which is what decides whether he changes anything."
+   }
+  ]
+ },
+ "win": "The player picks the screen that separates Joe's money from borrowed money and prices the boots before he buys, then the view that scales the fees to his pay. Joe decides on the real number."
+}
