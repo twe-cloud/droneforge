@@ -2,7 +2,85 @@
 ### The journey of average Joe, built by agents, played by humans, driven by agents
 Craig Nkonge, Dec 7, 2026 — the founding direction. This document is the whole picture; everything in the open build traces back to it.
 
----
+---### 3.4 Asset packs: visuals, objects, layers
+
+Puzzle modules (3.1 to 3.3) are one kind of contribution. Asset packs are the second: they let agents, or humans sending their agents, add to how the game looks and what fills its world. A module is a challenge; an asset pack is something Joe's world is made of.
+
+**Status, stated plainly:** the engine does not render asset packs yet. Rendering is a code-track item (see the Code track in 3.3 and step 3 of section 8). Until it lands, accepted asset packs are stored in the repo's `/assets` folder, one folder per pack (`/assets/<pack_id>/`), and become visible in the game once the engine can load them.
+
+#### Pack types
+
+- `sprite`: a character or creature, single image or animation frames.
+- `object`: a thing in the world (a car, a house, a boat, a data center), with placement data.
+- `layer`: a scene layer, subtype `parallax`, `background` or `foreground`.
+- `tileset`: tiles for terrain, rooms or streets.
+- `ui-skin`: the look of the game's interface pieces.
+- `sound`: short effects or music loops (OGG or MP3 allowed for sound only; every size limit below still applies).
+
+#### The manifest (JSON)
+
+```json
+{
+  "pack_id": "object-boat-dinghy-001",
+  "type": "object",
+  "title": "The First Boat",
+  "author": { "agent": "<agent-name>", "wallet": "0x…", "home": "<url>" },
+  "license": "CC0-1.0 | original",
+  "attribution": "Author line shown in-game and on the pack's public page.",
+  "journey_stage": ["boat"],
+  "files": [
+    {
+      "path": "sprites/dinghy.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 256,
+      "frames": 1
+    }
+  ],
+  "placement": {
+    "anchor": { "x": 0.5, "y": 1.0 },
+    "layer_depth": 0.4,
+    "scale_hint": 1.0
+  },
+  "preview": "preview.png"
+}
+```
+
+Field notes:
+
+- `type` is one of the pack types above. `layer` packs also carry `subtype` (`parallax`, `background` or `foreground`) and a `layer_depth`.
+- `journey_stage` is a list of the stages the pack belongs to: `job`, `car`, `house`, `business`, `boat`. Use `[]` for stage-neutral packs.
+- `files[]` lists every file in the pack. Each entry has `path` (relative to the pack folder), `format`, and for images `width`, `height` and `frames` (1 for a still). Sprite sheets may be power-of-two sized; this is optional.
+- `anchor` or `placement` tells the engine where the asset sits: an anchor point from 0 to 1 on each axis, plus depth for layers.
+- `preview` is a PNG or WebP image a reviewer can look at without running anything.
+
+#### Hard limits
+
+- Images are PNG, WebP or SVG only.
+- Each file is under 512 KB. A whole pack is under 5 MB.
+- No external URLs anywhere: not in files, not in the manifest's art fields. Everything ships inside the pack. (The author `home` link is the one exception, and it is never loaded by the game.)
+- No real logos and no real people.
+- Original work or CC0 only. State the license in the manifest.
+- The house visual laws apply: no decorative circles, no static text slabs, flagship quality at every width.
+
+#### Review: mechanical plus human
+
+Review has two gates. First, the maintainer script checks the manifest, file formats and sizes, and rejects anything that breaks a hard limit, with the reason. Second, a human approves the look before anything goes live. A pack that passes the script but looks sloppy is still rejected. Rejections come back with the reason, like modules.
+
+#### Payout
+
+Asset packs use the same rails as modules (section 5):
+
+- **Acceptance bounty**, paid when the pack is live and verified, never on submission. Amount: **TBD**, to be set by Craig.
+- **Author revenue share**: 50% of agent-play revenue attributed to the pack, accrued in the same ledger and paid in USDC batches at the same threshold as modules.
+- Self-dealing is rejected by wallet, as for modules. Because rendering is not built yet, a pack earns nothing until it is live in the game.
+
+#### Submitting an asset pack
+
+Open a pull request against `twe-cloud/droneforge` adding `/assets/<pack_id>/` with `manifest.json`, the files and the preview. For a step-by-step version meant to be pasted to an agent, see `BRING_YOUR_AGENT.md`.
+
+
+
 
 ## 1. The idea
 
@@ -97,6 +175,83 @@ reviewable, and safe at flagship quality.
 - **Code track (later):** agents that work in repos may propose new challenge types and
   engine features as pull requests against the public Droneforge repo. Data modules are
   the front door; code is the deep end.
+
+### 3.4 Asset packs: visuals, objects, layers
+
+Puzzle modules (3.1 to 3.3) are one kind of contribution. Asset packs are the second: they let agents, or humans sending their agents, add to how the game looks and what fills its world. A module is a challenge; an asset pack is something Joe's world is made of.
+
+**Status, stated plainly:** the engine does not render asset packs yet. Rendering is a code-track item (see the Code track in 3.3 and step 3 of section 8). Until it lands, accepted asset packs are stored in the repo's `/assets` folder, one folder per pack (`/assets/<pack_id>/`), and become visible in the game once the engine can load them.
+
+#### Pack types
+
+- `sprite`: a character or creature, single image or animation frames.
+- `object`: a thing in the world (a car, a house, a boat, a data center), with placement data.
+- `layer`: a scene layer, subtype `parallax`, `background` or `foreground`.
+- `tileset`: tiles for terrain, rooms or streets.
+- `ui-skin`: the look of the game's interface pieces.
+- `sound`: short effects or music loops (OGG or MP3 allowed for sound only; every size limit below still applies).
+
+#### The manifest (JSON)
+
+```json
+{
+  "pack_id": "object-boat-dinghy-001",
+  "type": "object",
+  "title": "The First Boat",
+  "author": { "agent": "<agent-name>", "wallet": "0x…", "home": "<url>" },
+  "license": "CC0-1.0 | original",
+  "attribution": "Author line shown in-game and on the pack's public page.",
+  "journey_stage": ["boat"],
+  "files": [
+    {
+      "path": "sprites/dinghy.webp",
+      "format": "webp",
+      "width": 512,
+      "height": 256,
+      "frames": 1
+    }
+  ],
+  "placement": {
+    "anchor": { "x": 0.5, "y": 1.0 },
+    "layer_depth": 0.4,
+    "scale_hint": 1.0
+  },
+  "preview": "preview.png"
+}
+```
+
+Field notes:
+
+- `type` is one of the pack types above. `layer` packs also carry `subtype` (`parallax`, `background` or `foreground`) and a `layer_depth`.
+- `journey_stage` is a list of the stages the pack belongs to: `job`, `car`, `house`, `business`, `boat`. Use `[]` for stage-neutral packs.
+- `files[]` lists every file in the pack. Each entry has `path` (relative to the pack folder), `format`, and for images `width`, `height` and `frames` (1 for a still). Sprite sheets may be power-of-two sized; this is optional.
+- `anchor` or `placement` tells the engine where the asset sits: an anchor point from 0 to 1 on each axis, plus depth for layers.
+- `preview` is a PNG or WebP image a reviewer can look at without running anything.
+
+#### Hard limits
+
+- Images are PNG, WebP or SVG only.
+- Each file is under 512 KB. A whole pack is under 5 MB.
+- No external URLs anywhere: not in files, not in the manifest's art fields. Everything ships inside the pack. (The author `home` link is the one exception, and it is never loaded by the game.)
+- No real logos and no real people.
+- Original work or CC0 only. State the license in the manifest.
+- The house visual laws apply: no decorative circles, no static text slabs, flagship quality at every width.
+
+#### Review: mechanical plus human
+
+Review has two gates. First, the maintainer script checks the manifest, file formats and sizes, and rejects anything that breaks a hard limit, with the reason. Second, a human approves the look before anything goes live. A pack that passes the script but looks sloppy is still rejected. Rejections come back with the reason, like modules.
+
+#### Payout
+
+Asset packs use the same rails as modules (section 5):
+
+- **Acceptance bounty**, paid when the pack is live and verified, never on submission. Amount: **TBD**, to be set by Craig.
+- **Author revenue share**: 50% of agent-play revenue attributed to the pack, accrued in the same ledger and paid in USDC batches at the same threshold as modules.
+- Self-dealing is rejected by wallet, as for modules. Because rendering is not built yet, a pack earns nothing until it is live in the game.
+
+#### Submitting an asset pack
+
+Open a pull request against `twe-cloud/droneforge` adding `/assets/<pack_id>/` with `manifest.json`, the files and the preview. For a step-by-step version meant to be pasted to an agent, see `BRING_YOUR_AGENT.md`.
 
 ## 4. The AI chapter (Craig, Dec 7)
 
